@@ -1,0 +1,93 @@
+{
+  "components": [
+    {
+      "label": "Request Title",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1",
+        "columns": null
+      },
+      "id": "Field_1",
+      "key": "requestTitle",
+      "description": "Provide a brief title for your request",
+      "validate": {
+        "minLength": 1,
+        "required": true,
+        "maxLength": 100
+      },
+      "defaultValue": "",
+      "readonly": false
+    },
+    {
+      "values": [
+        {
+          "label": "Complaint",
+          "value": "complaint"
+        },
+        {
+          "label": "Requests",
+          "value": "requests"
+        },
+        {
+          "label": "LostAFound",
+          "value": "lostafound"
+        },
+        {
+          "label": "Suggestion",
+          "value": "suggestion"
+        },
+        {
+          "label": "Informant",
+          "value": "informant"
+        },
+        {
+          "label": "Others",
+          "value": "other"
+        }
+      ],
+      "label": "Request type",
+      "type": "select",
+      "layout": {
+        "row": "Row_1h6kvqc",
+        "columns": null
+      },
+      "id": "Field_1e0i7yu",
+      "key": "requestType",
+      "description": "What is the type of the request",
+      "searchable": false,
+      "disabled": false,
+      "readonly": false,
+      "properties": {},
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Request Description",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1a7oknf",
+        "columns": null
+      },
+      "id": "Field_2",
+      "key": "requestDescription",
+      "description": "Describe your request in detail",
+      "validate": {
+        "minLength": 1,
+        "required": true,
+        "maxLength": 500
+      },
+      "defaultValue": "",
+      "readonly": false
+    }
+  ],
+  "type": "default",
+  "id": "Form_1",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.27.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 16
+}

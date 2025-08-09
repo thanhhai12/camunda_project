@@ -1,0 +1,49 @@
+{
+  "components": [
+    {
+      "label": "Assigned Officer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1",
+        "columns": null
+      },
+      "id": "Field_1",
+      "key": "assignedOfficer",
+      "description": "Enter the name of the officer assigned to handle this request",
+      "validate": {
+        "minLength": 1,
+        "required": true,
+        "maxLength": 50
+      },
+      "defaultValue": "",
+      "readonly": false
+    },
+    {
+      "label": "Deadline",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_2",
+        "columns": null
+      },
+      "id": "Field_2",
+      "key": "deadline",
+      "description": "Set a deadline for this request (YYYY-MM-DD)",
+      "validate": {
+        "minLength": 1,
+        "required": true,
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "defaultValue": "",
+      "readonly": false
+    }
+  ],
+  "type": "default",
+  "id": "Form_2",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.27.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 16
+}

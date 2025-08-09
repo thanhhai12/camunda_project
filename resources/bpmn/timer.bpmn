@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_09ug64w" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.27.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.21.0">
+  <bpmn:process id="Timer" name="Timer" isExecutable="true" camunda:versionTag="1" camunda:historyTimeToLive="7">
+    <bpmn:serviceTask id="Requester_mail" name="Mail requester" camunda:delegateExpression="${sendRequesterMail}">
+      <bpmn:extensionElements />
+      <bpmn:incoming>Flow_to_requester</bpmn:incoming>
+      <bpmn:outgoing>Flow_R_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="Gateway_Mail_User" name="Countdown finish">
+      <bpmn:incoming>Flow_0yayqy7</bpmn:incoming>
+      <bpmn:outgoing>Flow_to_requester</bpmn:outgoing>
+      <bpmn:outgoing>Flow_to_officer</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="Officer_mail" name="Mail officer" camunda:delegateExpression="${sendOfficerMail}">
+      <bpmn:incoming>Flow_to_officer</bpmn:incoming>
+      <bpmn:outgoing>Flow_O_to_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_to_requester" sourceRef="Gateway_Mail_User" targetRef="Requester_mail" />
+    <bpmn:sequenceFlow id="Flow_to_officer" sourceRef="Gateway_Mail_User" targetRef="Officer_mail">
+      <bpmn:extensionElements />
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_start" sourceRef="Start_Timer" targetRef="Staff_assign_2" />
+    <bpmn:endEvent id="End_flow" name="Task complete">
+      <bpmn:incoming>Flow_R_to_End</bpmn:incoming>
+      <bpmn:incoming>Flow_O_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_R_to_End" sourceRef="Requester_mail" targetRef="End_flow" />
+    <bpmn:sequenceFlow id="Flow_O_to_End" sourceRef="Officer_mail" targetRef="End_flow" />
+    <bpmn:sequenceFlow id="Flow_0cuh80p" sourceRef="Staff_assign_2" targetRef="Event_countdown" />
+    <bpmn:userTask id="Staff_assign_2" name="Staff assign how many days" camunda:formRef="Form_timer" camunda:formRefBinding="deployment">
+      <bpmn:extensionElements />
+      <bpmn:incoming>Flow_start</bpmn:incoming>
+      <bpmn:outgoing>Flow_0cuh80p</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:startEvent id="Start_Timer">
+      <bpmn:outgoing>Flow_start</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:intermediateCatchEvent id="Event_countdown" name="Countdown">
+      <bpmn:extensionElements>
+        <camunda:executionListener expression="${countdownDuration}" event="start" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0cuh80p</bpmn:incoming>
+      <bpmn:outgoing>Flow_0yayqy7</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_0c5fckm">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">${"P" + days + "D"}</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_0yayqy7" sourceRef="Event_countdown" targetRef="Gateway_Mail_User" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Timer">
+      <bpmndi:BPMNShape id="Activity_03ccarl_di" bpmnElement="Requester_mail">
+        <dc:Bounds x="538" y="190" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0ay9c2g_di" bpmnElement="Gateway_Mail_User">
+        <dc:Bounds x="535" y="85" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="517" y="63" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_05wxovz_di" bpmnElement="Officer_mail">
+        <dc:Bounds x="630" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1us1rug_di" bpmnElement="End_flow">
+        <dc:Bounds x="692" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="675" y="255" width="71" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0fs7tpn_di" bpmnElement="Event_countdown">
+        <dc:Bounds x="442" y="92" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="433" y="135" width="56" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1n2tt4a_di" bpmnElement="Start_Timer">
+        <dc:Bounds x="152" y="92" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1r9zc21_di" bpmnElement="Staff_assign_2">
+        <dc:Bounds x="270" y="70" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1oqz8vh_di" bpmnElement="Flow_to_requester">
+        <di:waypoint x="560" y="135" />
+        <di:waypoint x="560" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0zoiq4x_di" bpmnElement="Flow_R_to_End">
+        <di:waypoint x="638" y="230" />
+        <di:waypoint x="692" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0yayqy7_di" bpmnElement="Flow_0yayqy7">
+        <di:waypoint x="478" y="110" />
+        <di:waypoint x="535" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0te6kmi_di" bpmnElement="Flow_to_officer">
+        <di:waypoint x="585" y="110" />
+        <di:waypoint x="630" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_03g2srf_di" bpmnElement="Flow_O_to_End">
+        <di:waypoint x="710" y="160" />
+        <di:waypoint x="710" y="212" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_029mnqr_di" bpmnElement="Flow_start">
+        <di:waypoint x="188" y="110" />
+        <di:waypoint x="270" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="131" y="92" width="32" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0cuh80p_di" bpmnElement="Flow_0cuh80p">
+        <di:waypoint x="370" y="110" />
+        <di:waypoint x="442" y="110" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phê duyệt quyết định đơn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="decision.css">
+</head>
+<body>
+    <header>
+        <img src="/images/ourlogo.png" alt="Logo">
+        <div class="header-text">
+            <h1>Hệ thống quản lý vấn đề dân sự</h1>
+            <h2>Công an Nhân dân Việt Nam</h2>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Decision Section -->
+        <section class="decision-section">
+            <h3>Phê duyệt quyết định đơn</h3>
+            
+            <!-- View Application Section -->
+            <div id="application-view">
+                  <!-- Dynamic content of submission form will be populated here -->
+            </div>
+
+            <!-- Decision Buttons -->
+            <div id="decision-actions">
+                <button class="accept-btn" onclick="makeDecision('approve')">Chấp nhận</button>
+                <button class="reject-btn" onclick="makeDecision('reject')">Từ chối</button>
+            </div>
+
+            <!-- Reason Section (appears only for reject decision) -->
+            <div id="reject-reason-section" style="display: none;">
+                <label for="rejectReason">Lý do từ chối:</label>
+                <textarea id="rejectReason" rows="4" placeholder="Nhập lý do từ chối..."></textarea>
+            </div>
+        </section>
+    </main>
+
+    <script src="decision.js"></script>
+</body>
+</html>

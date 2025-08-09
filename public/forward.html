@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Civil Issue Management</title>
+    <link rel="stylesheet" href="forward.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="/images/ourlogo.png" alt="Logo">
+        <div class="header-text">
+            <h1>Hệ thống quản lý vấn đề dân sự</h1>
+            <h2>Công an Nhân dân Việt Nam</h2>
+        </div>
+        <div class="header-buttons">
+            <button class="login-btn">Đăng nhập</button>
+            <button class="register-btn">Đăng ký</button>
+        </div>
+    </header>
+    
+    <main>
+        <!-- New Section: Phê duyệt đơn -->
+        <section class="approval-section" id="approval-section">
+            <h3>Phê duyệt đơn</h3>
+            
+            <!-- View Application Section -->
+            <div id="application-view">
+                <h4>Thông tin đơn</h4>
+                <!-- Dynamic content of submission form will be populated here -->
+            </div>
+
+            <!-- Forward Application Section -->
+            <div id="forward-application">
+                <h4>Chuyển tiếp đơn</h4>
+                <label for="departmentSelect">Chọn bộ phận:</label>
+                <select id="departmentSelect">
+                    <option value="legal">Phòng pháp lý</option>
+                    <option value="administration">Phòng hành chính</option>
+                    <option value="investigation">Phòng điều tra</option>
+                </select>
+                <label for="daysInput">Số ngày:</label>
+                <input type="number" id="daysInput" placeholder="Nhập số ngày" min="1" required>
+                <button class="forward-btn" onclick="forwardApplication()">Chuyển tiếp</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="forward.js"></script>
+</body>
+</html>

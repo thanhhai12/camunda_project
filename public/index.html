@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Civil Issue Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="/images/ourlogo.png" alt="Logo">
+        <div class="header-text">
+            <h1>Hệ thống quản lý vấn đề dân sự</h1>
+            <h2>Công an Nhân dân Việt Nam</h2>
+        </div>
+        <div class="header-buttons">
+            <button class="login-btn">Đăng nhập</button>
+            <button class="register-btn">Đăng ký</button>
+        </div>
+    </header>
+    
+    <main>
+        <section class="form-section">
+            <h3>Lập đơn điện tử giải quyết vấn đề dân sự</h3>
+            <form id="issueForm">
+                <label for="requestTitle">Tiêu đề yêu cầu:</label>
+                <input type="text" id="requestTitle" name="requestTitle" required>
+            
+                <label for="requestType">Loại yêu cầu:</label>
+                <select id="requestType" name="requestType" required>
+                    <option value="complaint">Khiếu nại</option>
+                    <option value="request">Yêu cầu</option>
+                    <option value="inquiry">Điều tra</option>
+                </select>
+            
+                <label for="requestDetails">Thông tin yêu cầu:</label>
+                <textarea id="requestDetails" name="requestDetails" rows="5" required></textarea>
+            
+                <button class ="submit-btn" type="submit">Gửi yêu cầu</button>
+            </form>
+            
+            <!-- Error and Success Message Divs -->
+            <div id="error-message" style="color: red;"></div>
+            <div id="success-message" style="color: green;"></div>
+              
+        </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
